@@ -27,14 +27,17 @@ impl Solution for Day01 {
     }
 
     fn part2(&self, input: &str) -> Result<String> {
-        // let mut dial = Dial::default();
-        // let mut result = 0;
-        // for line in input.lines() {
-        //     if let Ok(rot) = line.trim().parse::<Rotation>() {
-        //         result += dial.rotate(rot);
-        //     }
-        // }
-        Ok(("result").to_string())
+        let mut counts: HashMap<u32, usize> = HashMap::new();
+        for l in input.lines().map(str::trim).filter(|l| !l.is_empty()) {
+            *counts.entry(l.parse::<u32>()?).or_default() += 1;
+        }
+        let mut by_freq: Vec<(u32, usize)> = counts.into_iter().collect();
+        by_freq.sort_unstable_by(|a, b| a.1.cmp(&b.1));
+        if by_freq.len() < 3 {
+            anyhow::bail!("need at least 3 distinct numbers, got {}", by_freq.len());
+        }
+        let product: u64 = by_freq[..3].iter().map(|&(n, _)| n as u64).product();
+        Ok(product.to_string())
     }
 }
 
@@ -68,6 +71,10 @@ mod test {
     #[test]
     fn part1_example() {
         assert_eq!(Day01.part1(EXAMPLE).unwrap(), "186276");
+    }
+    #[test]
+    fn part2_example() {
+        assert_eq!(Day01.part2(EXAMPLE).unwrap(), "193050");
     }
 }
 
