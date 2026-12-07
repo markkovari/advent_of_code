@@ -1,0 +1,12 @@
+[package]
+name = "aoc-rust-2026"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "1.0"
+
+aoc-common = { path = "../common" }
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(advent_of_code_ci)'] }
