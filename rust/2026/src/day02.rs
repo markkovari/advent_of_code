@@ -30,6 +30,12 @@ impl TryFrom<char> for Waypoints {
     }
 }
 
+/// Steps forward from color `from` to the next waypoint of color `to`: 1..=6,
+/// so going to the same color is a full lap of 6.
+fn distance(from: usize, to: usize) -> usize {
+    (to + 6 - from - 1) % 6 + 1
+}
+
 impl Solution for Day02 {
     fn year(&self) -> u32 {
         2026
@@ -39,13 +45,13 @@ impl Solution for Day02 {
     }
 
     fn part1(&self, input: &str) -> Result<String> {
-        let colors = input.trim().chars().map(Waypoints::try_from).collect::<Result<Vec<_>>>()?;
-        let (_, total) = colors.iter().fold((0usize, 0usize), |(cur, total), &next| {
-            let next = next as usize;
-            // always move forward 1..=6, so same color costs a full lap
-            let dist = (next + 6 - cur - 1) % 6 + 1;
-            (next, total + dist)
-        });
+        let mut current = Waypoints::Red as usize;
+        let mut total = 0;
+        for c in input.trim().chars() {
+            let next = Waypoints::try_from(c)? as usize;
+            total += distance(current, next);
+            current = next;
+        }
         Ok(total.to_string())
     }
 
@@ -54,16 +60,19 @@ impl Solution for Day02 {
         for c in input.trim().chars() {
             counts[Waypoints::try_from(c)? as usize] += 1;
         }
-        let (mut cur, mut total) = (0usize, 0usize);
-        for _ in 0..counts.iter().sum::<usize>() {
-            // farthest first: same color (6), then the one just behind (5), ...
-            let (k, next) = (0..6)
-                .map(|k| (k, (cur + 6 - k) % 6))
-                .find(|&(_, c)| counts[c] > 0)
-                .expect("loop runs once per remaining instruction");
-            counts[next] -= 1;
-            total += 6 - k;
-            cur = next;
+
+        let mut current = Waypoints::Red as usize;
+        let mut total = 0;
+        let instructions: usize = counts.iter().sum();
+        for _ in 0..instructions {
+            // try the longest move first (6 = a full lap), then 5, 4, ...
+            let dist = (1..=6)
+                .rev()
+                .find(|d| counts[(current + d) % 6] > 0)
+                .expect("an instruction is left on every iteration");
+            current = (current + dist) % 6;
+            counts[current] -= 1;
+            total += dist;
         }
         Ok(total.to_string())
     }
