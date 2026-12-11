@@ -14,6 +14,17 @@ pub enum Waypoints {
     Violet,
 }
 
+/// One full roygbv cycle, in track order.
+const CYCLE: [Waypoints; 6] = [
+    Waypoints::Red,
+    Waypoints::Orange,
+    Waypoints::Yellow,
+    Waypoints::Green,
+    Waypoints::Blue,
+    Waypoints::Violet,
+];
+const COLORS: usize = CYCLE.len();
+
 impl TryFrom<char> for Waypoints {
     type Error = anyhow::Error;
 
@@ -30,10 +41,10 @@ impl TryFrom<char> for Waypoints {
     }
 }
 
-/// Steps forward from color `from` to the next waypoint of color `to`: 1..=6,
-/// so going to the same color is a full lap of 6.
+/// Steps forward from color `from` to the next waypoint of color `to`: 1..=COLORS,
+/// so going to the same color is a full lap.
 fn distance(from: usize, to: usize) -> usize {
-    (to + 6 - from - 1) % 6 + 1
+    (to + COLORS - from - 1) % COLORS + 1
 }
 
 impl Solution for Day02 {
@@ -56,7 +67,7 @@ impl Solution for Day02 {
     }
 
     fn part2(&self, input: &str) -> Result<String> {
-        let mut counts = [0usize; 6];
+        let mut counts = [0usize; COLORS];
         for c in input.trim().chars() {
             counts[Waypoints::try_from(c)? as usize] += 1;
         }
@@ -65,12 +76,12 @@ impl Solution for Day02 {
         let mut total = 0;
         let instructions: usize = counts.iter().sum();
         for _ in 0..instructions {
-            // try the longest move first (6 = a full lap), then 5, 4, ...
-            let dist = (1..=6)
+            // try the longest move first (a full lap), then one less each time
+            let dist = (1..=COLORS)
                 .rev()
-                .find(|d| counts[(current + d) % 6] > 0)
+                .find(|d| counts[(current + d) % COLORS] > 0)
                 .expect("an instruction is left on every iteration");
-            current = (current + dist) % 6;
+            current = (current + dist) % COLORS;
             counts[current] -= 1;
             total += dist;
         }
