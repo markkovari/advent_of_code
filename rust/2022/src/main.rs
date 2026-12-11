@@ -10,7 +10,7 @@ mod day12;
 mod day13;
 mod day14;
 mod day15;
-use aoc_rust_common::run_solution;
+use aoc_common::run_solution;
 use day04::Day04;
 use day05::Day05;
 use day06::Day06;

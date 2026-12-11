@@ -1,6 +1,6 @@
 use crate::utils::intcode::{growing_memory, VM};
 use anyhow::Result;
-use aoc_rust_common::{Direction, Point, Solution};
+use aoc_common::{Direction, Point, Solution};
 use std::collections::HashMap;
 
 pub struct Day11;
@@ -107,4 +107,4 @@ fn rotate_right(dir: Direction) -> Direction {
     }
 }
 
-aoc_rust_common::aoc_test!(Day11);
+aoc_common::aoc_test!(Day11);

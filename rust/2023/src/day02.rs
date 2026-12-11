@@ -1,5 +1,5 @@
 use anyhow::Result;
-use aoc_rust_common::Solution;
+use aoc_common::Solution;
 use std::collections::HashMap;
 
 pub struct Day02;
@@ -19,7 +19,7 @@ fn parse(input: &str) -> Vec<Game> {
         .lines()
         .map(|line| {
             let parts: Vec<&str> = line.split(": ").collect();
-            let id = parts[0].split(' ').last().unwrap().parse().unwrap();
+            let id = parts[0].split(' ').next_back().unwrap().parse().unwrap();
             let hands = parts[1]
                 .split("; ")
                 .map(|hand| {
@@ -89,4 +89,4 @@ impl Solution for Day02 {
     }
 }
 
-aoc_rust_common::aoc_test!(Day02, "2617", "59795");
+aoc_common::aoc_test!(Day02, "2617", "59795");

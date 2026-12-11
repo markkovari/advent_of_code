@@ -1,5 +1,5 @@
 use anyhow::Result;
-use aoc_rust_common::Solution;
+use aoc_common::Solution;
 use rayon::prelude::*;
 use regex::Regex;
 
@@ -180,4 +180,4 @@ impl Solution for Day15 {
     }
 }
 
-aoc_rust_common::aoc_test!(Day15);
+aoc_common::aoc_test!(Day15);

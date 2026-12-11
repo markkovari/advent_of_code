@@ -165,7 +165,7 @@ impl Solution for Day16 {
         while op_map.len() < 16 {
             for (op_num, possibilities) in &possible_ops {
                 if possibilities.len() == 1 {
-                    let opcode = possibilities.iter().next().unwrap().clone();
+                    let opcode = *possibilities.iter().next().unwrap();
                     op_map.insert(*op_num, opcode);
                 }
             }

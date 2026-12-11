@@ -1,5 +1,5 @@
 use anyhow::Result;
-use aoc_rust_common::Solution;
+use aoc_common::Solution;
 use iter_tools::Itertools;
 use rayon::prelude::*;
 
@@ -55,4 +55,4 @@ impl Solution for Day17 {
     }
 }
 
-aoc_rust_common::aoc_test!(Day17);
+aoc_common::aoc_test!(Day17);

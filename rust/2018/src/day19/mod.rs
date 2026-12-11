@@ -81,7 +81,7 @@ fn solve(ipr: usize, opcodes: &[Instruction], r0: Word) -> Word {
         regs[ipr] += 1;
     }
     let seed = *regs.iter().max().unwrap();
-    (1..=seed).filter(|i| seed % i == 0).sum()
+    (1..=seed).filter(|i| seed.is_multiple_of(*i)).sum()
 }
 
 impl Solution for Day19 {

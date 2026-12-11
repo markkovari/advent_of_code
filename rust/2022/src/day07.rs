@@ -1,14 +1,14 @@
 use anyhow::Result;
-use aoc_rust_common::Solution;
+use aoc_common::Solution;
 
 pub struct Day07;
 
 #[derive(Debug)]
 enum Command {
-    CdIn(String),
+    CdIn,
     CdOut,
     Ls,
-    Dir(String),
+    Dir,
     Size(i64),
 }
 
@@ -19,11 +19,11 @@ fn parse(input: &str) -> Vec<Command> {
             if line.starts_with("$ cd ..") {
                 Command::CdOut
             } else if line.starts_with("$ cd ") {
-                Command::CdIn(line[5..].to_string())
+                Command::CdIn
             } else if line.starts_with("$ ls") {
                 Command::Ls
             } else if line.starts_with("dir ") {
-                Command::Dir(line[4..].to_string())
+                Command::Dir
             } else {
                 let parts: Vec<&str> = line.split_whitespace().collect();
                 Command::Size(parts[0].parse().unwrap())
@@ -40,7 +40,7 @@ fn get_dir_sizes(commands: &[Command]) -> Vec<i64> {
     let mut i = 0;
     while i < commands.len() {
         match &commands[i] {
-            Command::CdIn(_) => {
+            Command::CdIn => {
                 stack.push(current_size);
                 current_size = 0;
             }
@@ -81,4 +81,4 @@ impl Solution for Day07 {
     }
 }
 
-aoc_rust_common::aoc_test!(Day07);
+aoc_common::aoc_test!(Day07);

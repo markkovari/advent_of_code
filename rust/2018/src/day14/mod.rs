@@ -46,11 +46,10 @@ impl Solution for Day14 {
             let new_recipe: u32 = elves.iter().map(|&e| scores[e]).sum();
             for &digit in new_recipe.to_string().as_bytes() {
                 scores.push((digit - b'0') as u32);
-                if scores.len() > digits.len() {
-                    if scores[scores.len() - digits.len()..] == digits[..] {
+                if scores.len() > digits.len()
+                    && scores[scores.len() - digits.len()..] == digits[..] {
                         return Ok((scores.len() - digits.len()).to_string());
                     }
-                }
             }
 
             for e in &mut elves {

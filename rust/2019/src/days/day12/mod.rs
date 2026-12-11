@@ -1,5 +1,5 @@
 use anyhow::Result;
-use aoc_rust_common::Solution;
+use aoc_common::Solution;
 use std::cmp::Ordering;
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -95,7 +95,7 @@ impl Solution for Day12 {
         let initial_moons = parse(input);
         let mut periods = [0i64; 3];
 
-        for d in 0..3 {
+        for (d, period) in periods.iter_mut().enumerate() {
             let mut moons = initial_moons.clone();
             let mut count = 0i64;
             loop {
@@ -117,7 +117,7 @@ impl Solution for Day12 {
                 if moons.iter().enumerate().all(|(i, m)| {
                     m.pos[d] == initial_moons[i].pos[d] && m.vel[d] == initial_moons[i].vel[d]
                 }) {
-                    periods[d] = count;
+                    *period = count;
                     break;
                 }
             }
@@ -128,4 +128,4 @@ impl Solution for Day12 {
     }
 }
 
-aoc_rust_common::aoc_test!(Day12);
+aoc_common::aoc_test!(Day12);

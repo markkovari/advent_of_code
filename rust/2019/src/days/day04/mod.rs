@@ -1,5 +1,5 @@
 use anyhow::Result;
-use aoc_rust_common::Solution;
+use aoc_common::Solution;
 
 pub struct Day04;
 
@@ -80,4 +80,4 @@ fn is_valid(n: i32, restricted: bool) -> bool {
     }
 }
 
-aoc_rust_common::aoc_test!(Day04);
+aoc_common::aoc_test!(Day04);

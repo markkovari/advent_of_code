@@ -1,6 +1,6 @@
 use anyhow::Result;
-use aoc_rust_common::Point;
-use aoc_rust_common::Solution;
+use aoc_common::Point;
+use aoc_common::Solution;
 use std::collections::{HashMap, HashSet};
 
 pub struct Day10;
@@ -108,4 +108,4 @@ fn gcd(a: i64, b: i64) -> i64 {
     }
 }
 
-aoc_rust_common::aoc_test!(Day10);
+aoc_common::aoc_test!(Day10);

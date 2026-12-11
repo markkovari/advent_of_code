@@ -1,5 +1,5 @@
 use anyhow::Result;
-use aoc_rust_common::Solution;
+use aoc_common::Solution;
 use rayon::prelude::*;
 
 pub struct Day06;
@@ -146,4 +146,4 @@ impl Solution for Day06 {
     }
 }
 
-aoc_rust_common::aoc_test!(Day06);
+aoc_common::aoc_test!(Day06);

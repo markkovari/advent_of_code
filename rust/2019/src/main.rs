@@ -1,5 +1,5 @@
-use aoc_rust::days::*;
-use aoc_rust_common::run_solution;
+use aoc_rust_2019::days::*;
+use aoc_common::run_solution;
 
 fn main() {
     run_solution(day01::Day01);

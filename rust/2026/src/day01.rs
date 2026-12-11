@@ -18,7 +18,7 @@ impl Solution for Day01 {
             *counts.entry(l.parse::<u32>()?).or_default() += 1;
         }
         let mut by_freq: Vec<(u32, usize)> = counts.into_iter().collect();
-        by_freq.sort_unstable_by(|a, b| b.1.cmp(&a.1));
+        by_freq.sort_unstable_by_key(|&(_, count)| std::cmp::Reverse(count));
         if by_freq.len() < 3 {
             anyhow::bail!("need at least 3 distinct numbers, got {}", by_freq.len());
         }
@@ -32,7 +32,7 @@ impl Solution for Day01 {
             *counts.entry(l.parse::<u32>()?).or_default() += 1;
         }
         let mut by_freq: Vec<(u32, usize)> = counts.into_iter().collect();
-        by_freq.sort_unstable_by(|a, b| a.1.cmp(&b.1));
+        by_freq.sort_unstable_by_key(|a| a.1);
         if by_freq.len() < 3 {
             anyhow::bail!("need at least 3 distinct numbers, got {}", by_freq.len());
         }
@@ -45,7 +45,7 @@ impl Solution for Day01 {
 mod test {
     use super::*;
 
-    const EXAMPLE: &'static str = r#"
+    const EXAMPLE: &str = r#"
 57
 57
 55

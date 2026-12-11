@@ -1,5 +1,5 @@
 use anyhow::Result;
-use aoc_rust_common::Solution;
+use aoc_common::Solution;
 use std::str::FromStr;
 
 pub struct Day02;
@@ -26,13 +26,13 @@ impl FromStr for Range {
 fn is_double(n: Id) -> bool {
     let s = n.to_string();
     let len = s.len();
-    len % 2 == 0 && s[..len / 2] == s[len / 2..]
+    len.is_multiple_of(2) && s[..len / 2] == s[len / 2..]
 }
 
 fn is_at_least_double(n: Id) -> bool {
     let s = n.to_string();
     let len = s.len();
-    (1..len).filter(|d| len % d == 0 && len / d >= 2).any(|d| {
+    (1..len).filter(|d| len.is_multiple_of(*d) && len / d >= 2).any(|d| {
         let pattern = &s[..d];
         s.as_bytes().chunks(d).all(|c| c == pattern.as_bytes())
     })
@@ -73,4 +73,4 @@ impl Solution for Day02 {
     }
 }
 
-aoc_rust_common::aoc_test!(Day02);
+aoc_common::aoc_test!(Day02);

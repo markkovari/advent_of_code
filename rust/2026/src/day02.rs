@@ -93,10 +93,10 @@ impl Solution for Day02 {
 mod test {
     use super::*;
 
-    const EXAMPLE: &'static str = r#"obbvb"#;
-    const EXAMPLE_1: &'static str = r#"roygbv"#;
-    const EXAMPLE_2: &'static str = r#"vbgyor"#;
-    const EXAMPLE_3: &'static str = r#"vvvvvv"#;
+    const EXAMPLE: &str = r#"obbvb"#;
+    const EXAMPLE_1: &str = r#"roygbv"#;
+    const EXAMPLE_2: &str = r#"vbgyor"#;
+    const EXAMPLE_3: &str = r#"vvvvvv"#;
 
     #[test]
     fn part1_example() {

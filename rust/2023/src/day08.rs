@@ -1,5 +1,5 @@
 use anyhow::Result;
-use aoc_rust_common::Solution;
+use aoc_common::Solution;
 use std::collections::HashMap;
 
 pub struct Day08;
@@ -98,4 +98,4 @@ impl Solution for Day08 {
     }
 }
 
-aoc_rust_common::aoc_test!(Day08, "19241", "9606140307013");
+aoc_common::aoc_test!(Day08, "19241", "9606140307013");

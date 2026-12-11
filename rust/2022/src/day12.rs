@@ -1,5 +1,5 @@
 use anyhow::Result;
-use aoc_rust_common::Solution;
+use aoc_common::Solution;
 use std::collections::{HashSet, VecDeque};
 
 pub struct Day12;
@@ -36,7 +36,7 @@ fn parse(input: &str) -> (Vec<Vec<u8>>, Pos, Pos) {
     (grid, start, end)
 }
 
-fn bfs(grid: &Vec<Vec<u8>>, start: Pos, end: Option<Pos>, find_min: bool) -> usize {
+fn bfs(grid: &[Vec<u8>], start: Pos, end: Option<Pos>, find_min: bool) -> usize {
     let mut queue = VecDeque::new();
     queue.push_back((start, 0));
     let mut visited = HashSet::new();
@@ -92,4 +92,4 @@ impl Solution for Day12 {
     }
 }
 
-aoc_rust_common::aoc_test!(Day12);
+aoc_common::aoc_test!(Day12);

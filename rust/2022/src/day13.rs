@@ -1,5 +1,5 @@
 use anyhow::Result;
-use aoc_rust_common::Solution;
+use aoc_common::Solution;
 use nom::{
     branch::alt, bytes::complete::tag, character::complete::i64 as nom_i64, multi::separated_list0,
     sequence::delimited, IResult, Parser,
@@ -60,4 +60,4 @@ impl Solution for Day13 {
     }
 }
 
-aoc_rust_common::aoc_test!(Day13);
+aoc_common::aoc_test!(Day13);

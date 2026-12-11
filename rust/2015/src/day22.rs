@@ -1,5 +1,5 @@
 use anyhow::Result;
-use aoc_rust_common::Solution;
+use aoc_common::Solution;
 use lazy_static::lazy_static;
 use regex::Regex;
 use std::cmp;
@@ -201,4 +201,4 @@ impl Solution for Day22 {
     }
 }
 
-aoc_rust_common::aoc_test!(Day22);
+aoc_common::aoc_test!(Day22);

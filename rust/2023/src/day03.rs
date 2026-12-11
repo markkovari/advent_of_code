@@ -1,5 +1,5 @@
 use anyhow::Result;
-use aoc_rust_common::Solution;
+use aoc_common::Solution;
 use regex::Regex;
 use std::collections::HashMap;
 
@@ -151,4 +151,4 @@ impl Solution for Day03 {
     }
 }
 
-aoc_rust_common::aoc_test!(Day03, "540212", "87605697");
+aoc_common::aoc_test!(Day03, "540212", "87605697");

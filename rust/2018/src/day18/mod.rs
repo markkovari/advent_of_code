@@ -27,8 +27,8 @@ fn parse(input: &str) -> Vec<Vec<Acre>> {
         .collect()
 }
 
-fn step(area: &Vec<Vec<Acre>>) -> Vec<Vec<Acre>> {
-    let mut new_area = area.clone();
+fn step(area: &[Vec<Acre>]) -> Vec<Vec<Acre>> {
+    let mut new_area = area.to_vec();
     for y in 0..area.len() {
         for x in 0..area[y].len() {
             let mut tree_count = 0;
@@ -61,7 +61,7 @@ fn step(area: &Vec<Vec<Acre>>) -> Vec<Vec<Acre>> {
     new_area
 }
 
-fn resource_value(area: &Vec<Vec<Acre>>) -> usize {
+fn resource_value(area: &[Vec<Acre>]) -> usize {
     let wooded = area.iter().flatten().filter(|&&a| a == Acre::Trees).count();
     let lumberyards = area
         .iter()

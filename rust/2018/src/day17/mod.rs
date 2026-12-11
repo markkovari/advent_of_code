@@ -132,9 +132,9 @@ fn solve(input: &str) -> (usize, usize) {
 
     let mut total_water = 0;
     let mut still_water = 0;
-    for y in min_y as usize..=max_y as usize {
-        for x in 0..grid[y].len() {
-            match grid[y][x] {
+    for row in &grid[min_y as usize..=max_y as usize] {
+        for tile in row {
+            match tile {
                 Tile::Flowing => total_water += 1,
                 Tile::Still => {
                     total_water += 1;

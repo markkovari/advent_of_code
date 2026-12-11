@@ -1,5 +1,5 @@
 use anyhow::Result;
-use aoc_rust_common::Solution;
+use aoc_common::Solution;
 
 pub struct Day08;
 
@@ -33,30 +33,30 @@ fn score(grid: &[Vec<u8>], r: usize, c: usize) -> u64 {
     let cols = grid[0].len();
 
     let mut up = 0;
-    for i in (0..r).rev() {
+    for row in grid[..r].iter().rev() {
         up += 1;
-        if grid[i][c] >= height {
+        if row[c] >= height {
             break;
         }
     }
     let mut down = 0;
-    for i in r + 1..rows {
+    for row in &grid[r + 1..rows] {
         down += 1;
-        if grid[i][c] >= height {
+        if row[c] >= height {
             break;
         }
     }
     let mut left = 0;
-    for i in (0..c).rev() {
+    for &tree in grid[r][..c].iter().rev() {
         left += 1;
-        if grid[r][i] >= height {
+        if tree >= height {
             break;
         }
     }
     let mut right = 0;
-    for i in c + 1..cols {
+    for &tree in &grid[r][c + 1..cols] {
         right += 1;
-        if grid[r][i] >= height {
+        if tree >= height {
             break;
         }
     }
@@ -95,4 +95,4 @@ impl Solution for Day08 {
     }
 }
 
-aoc_rust_common::aoc_test!(Day08);
+aoc_common::aoc_test!(Day08);
