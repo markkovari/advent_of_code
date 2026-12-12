@@ -1,6 +1,6 @@
 use crate::utils::Computer;
 use anyhow::Result;
-use aoc_rust_common::Solution;
+use aoc_common::Solution;
 use std::collections::HashMap;
 
 pub struct Day13;
@@ -42,11 +42,11 @@ impl Solution for Day13 {
                     _ => {}
                 }
             }
-            computer.i.send((ball - pad).signum() as isize).unwrap_or_default();
+            computer.i.send((ball - pad).signum()).unwrap_or_default();
             done
         } {}
         Ok((score).to_string())
     }
 }
 
-aoc_rust_common::aoc_test!(Day13);
+aoc_common::aoc_test!(Day13);

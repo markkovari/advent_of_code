@@ -1,5 +1,5 @@
 use anyhow::Result;
-use aoc_rust_common::Solution;
+use aoc_common::Solution;
 use std::collections::HashSet;
 
 pub struct Day06;
@@ -19,7 +19,7 @@ fn solve(input: &str, window_size: usize) -> usize {
         .chars()
         .collect::<Vec<char>>()
         .windows(window_size)
-        .position(|w| are_unique(w))
+        .position(are_unique)
         .unwrap()
         + window_size
 }
@@ -41,4 +41,4 @@ impl Solution for Day06 {
     }
 }
 
-aoc_rust_common::aoc_test!(Day06);
+aoc_common::aoc_test!(Day06);

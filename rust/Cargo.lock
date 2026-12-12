@@ -3,62 +3,6 @@
 version = 4
 
 [[package]]
-name = "_1"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "aoc-rust-common",
-]
-
-[[package]]
-name = "_2"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "aoc-rust-common",
-]
-
-[[package]]
-name = "_3"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "aoc-rust-common",
-]
-
-[[package]]
-name = "_4"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "aoc-rust-common",
-]
-
-[[package]]
-name = "_5"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "aoc-rust-common",
-]
-
-[[package]]
-name = "_6"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "aoc-rust-common",
-]
-
-[[package]]
-name = "_7"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "aoc-rust-common",
-]
-
-[[package]]
 name = "addr2line"
 version = "0.25.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -148,11 +92,37 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7f202df86484c868dbad7eaa557ef785d5c66295e41b460ef922eca0723b842c"
 
 [[package]]
-name = "aoc"
+name = "aoc-common"
 version = "0.1.0"
 dependencies = [
  "anyhow",
- "aoc-rust-common",
+ "chrono",
+ "divan",
+ "insta",
+]
+
+[[package]]
+name = "aoc-rust-2015"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "aoc-common",
+ "iter_tools",
+ "lazy_static",
+ "md5",
+ "onig",
+ "rayon",
+ "regex",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "aoc-rust-2018"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "aoc-common",
  "chrono",
  "failure",
  "itertools 0.11.0",
@@ -167,37 +137,40 @@ dependencies = [
 ]
 
 [[package]]
-name = "aoc-rust-common"
+name = "aoc-rust-2019"
 version = "0.1.0"
 dependencies = [
  "anyhow",
- "chrono",
- "divan",
- "insta",
+ "aoc-common",
+ "arrayvec",
+ "itertools 0.12.1",
+ "nom",
+ "num",
+ "thiserror",
 ]
 
 [[package]]
-name = "aoc_2015"
+name = "aoc-rust-2020"
 version = "0.1.0"
 dependencies = [
  "anyhow",
- "aoc-rust-common",
- "iter_tools",
- "lazy_static",
- "md5",
- "onig",
- "rayon",
- "regex",
- "serde",
- "serde_json",
+ "aoc-common",
 ]
 
 [[package]]
-name = "aoc_2022"
+name = "aoc-rust-2021"
 version = "0.1.0"
 dependencies = [
  "anyhow",
- "aoc-rust-common",
+ "aoc-common",
+]
+
+[[package]]
+name = "aoc-rust-2022"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "aoc-common",
  "grid",
  "itertools 0.10.5",
  "iterwindows",
@@ -211,35 +184,47 @@ dependencies = [
 ]
 
 [[package]]
-name = "aoc_2023"
+name = "aoc-rust-2023"
 version = "0.1.0"
 dependencies = [
  "anyhow",
- "aoc-rust-common",
+ "aoc-common",
  "itertools 0.12.1",
  "lazy_static",
  "regex",
 ]
 
 [[package]]
-name = "aoc_2025"
+name = "aoc-rust-2025"
 version = "0.1.0"
 dependencies = [
  "anyhow",
- "aoc-rust-common",
+ "aoc-common",
 ]
 
 [[package]]
-name = "aoc_rust"
+name = "aoc-rust-2026"
 version = "0.1.0"
 dependencies = [
  "anyhow",
- "aoc-rust-common",
- "arrayvec",
- "itertools 0.12.1",
- "nom",
- "num",
- "thiserror",
+ "aoc-common",
+]
+
+[[package]]
+name = "aoc-rust-runner"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "aoc-common",
+ "aoc-rust-2015",
+ "aoc-rust-2018",
+ "aoc-rust-2019",
+ "aoc-rust-2020",
+ "aoc-rust-2021",
+ "aoc-rust-2022",
+ "aoc-rust-2023",
+ "aoc-rust-2025",
+ "clap",
 ]
 
 [[package]]
@@ -611,14 +596,6 @@ name = "find-msvc-tools"
 version = "0.1.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "5baebc0774151f905a1a2cc41989300b1e6fbb29aff0ceffa1064fdd3088d582"
-
-[[package]]
-name = "first"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "aoc-rust-common",
-]
 
 [[package]]
 name = "foldhash"
@@ -1281,28 +1258,6 @@ name = "regex-syntax"
 version = "0.8.10"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "dc897dd8d9e8bd1ed8cdad82b5966c3e0ecae09fb1907d58efaa013543185d0a"
-
-[[package]]
-name = "runner"
-version = "0.1.0"
-dependencies = [
- "_1",
- "_2",
- "_3",
- "_4",
- "_5",
- "_6",
- "_7",
- "anyhow",
- "aoc",
- "aoc-rust-common",
- "aoc_2015",
- "aoc_2022",
- "aoc_2025",
- "aoc_rust",
- "clap",
- "first",
-]
 
 [[package]]
 name = "rustc-demangle"

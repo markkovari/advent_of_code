@@ -69,39 +69,39 @@ impl Computer {
 
             self.n = match opcode {
                 1 => {
-                    let v = *self.acc(self.n + 1, modes.get(0).copied())
+                    let v = *self.acc(self.n + 1, modes.first().copied())
                         + *self.acc(self.n + 2, modes.get(1).copied());
                     *self.acc(self.n + 3, modes.get(2).copied()) = v;
                     self.n + 4
                 }
                 2 => {
-                    let v = *self.acc(self.n + 1, modes.get(0).copied())
+                    let v = *self.acc(self.n + 1, modes.first().copied())
                         * *self.acc(self.n + 2, modes.get(1).copied());
                     *self.acc(self.n + 3, modes.get(2).copied()) = v;
                     self.n + 4
                 }
                 3 => {
                     match self._i.try_recv() {
-                        Ok(i) => *self.acc(self.n + 1, modes.get(0).copied()) = i,
+                        Ok(i) => *self.acc(self.n + 1, modes.first().copied()) = i,
                         Err(_) => return false,
                     }
                     self.n + 2
                 }
                 4 => {
-                    let v = *self.acc(self.n + 1, modes.get(0).copied());
+                    let v = *self.acc(self.n + 1, modes.first().copied());
                     self._o.send(v).unwrap();
                     self.n + 2
                 }
-                5 if *self.acc(self.n + 1, modes.get(0).copied()) != 0 => {
-                    *self.acc(self.n + 2, modes.get(1).copied()) as isize
+                5 if *self.acc(self.n + 1, modes.first().copied()) != 0 => {
+                    *self.acc(self.n + 2, modes.get(1).copied())
                 }
                 5 => self.n + 3,
-                6 if *self.acc(self.n + 1, modes.get(0).copied()) == 0 => {
-                    *self.acc(self.n + 2, modes.get(1).copied()) as isize
+                6 if *self.acc(self.n + 1, modes.first().copied()) == 0 => {
+                    *self.acc(self.n + 2, modes.get(1).copied())
                 }
                 6 => self.n + 3,
                 7 => {
-                    let v = if *self.acc(self.n + 1, modes.get(0).copied())
+                    let v = if *self.acc(self.n + 1, modes.first().copied())
                         < *self.acc(self.n + 2, modes.get(1).copied())
                     {
                         1
@@ -112,7 +112,7 @@ impl Computer {
                     self.n + 4
                 }
                 8 => {
-                    let v = if *self.acc(self.n + 1, modes.get(0).copied())
+                    let v = if *self.acc(self.n + 1, modes.first().copied())
                         == *self.acc(self.n + 2, modes.get(1).copied())
                     {
                         1
@@ -123,7 +123,7 @@ impl Computer {
                     self.n + 4
                 }
                 9 => {
-                    self.rb += *self.acc(self.n + 1, modes.get(0).copied());
+                    self.rb += *self.acc(self.n + 1, modes.first().copied());
                     self.n + 2
                 }
                 99 => return true,

@@ -1,4 +1,4 @@
-use aoc_rust_common::run_solution;
+use aoc_common::run_solution;
 use clap::Parser;
 
 #[derive(Parser)]

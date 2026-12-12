@@ -1,5 +1,5 @@
 use anyhow::Result;
-use aoc_rust_common::Solution;
+use aoc_common::Solution;
 
 pub struct Day25;
 
@@ -52,4 +52,4 @@ impl Solution for Day25 {
     }
 }
 
-aoc_rust_common::aoc_test!(Day25);
+aoc_common::aoc_test!(Day25);

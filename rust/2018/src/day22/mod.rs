@@ -48,7 +48,7 @@ impl Solution for Day22 {
         pq.push(Reverse((0, (0, 0), Tool::Torch)));
 
         while let Some(Reverse((time, pos, tool))) = pq.pop() {
-            if dists.get(&(pos, tool)).map_or(false, |&t| t < time) {
+            if dists.get(&(pos, tool)).is_some_and(|&t| t < time) {
                 continue;
             }
             if pos == target && tool == Tool::Torch {
@@ -60,7 +60,7 @@ impl Solution for Day22 {
                     let next_time = time + if tool == next_tool { 0 } else { 7 };
                     if dists
                         .get(&(pos, next_tool))
-                        .map_or(true, |&t| t > next_time)
+                        .is_none_or(|&t| t > next_time)
                     {
                         dists.insert((pos, next_tool), next_time);
                     }
@@ -69,18 +69,17 @@ impl Solution for Day22 {
 
             for (dx, dy) in &[(0, 1), (0, -1), (1, 0), (-1, 0)] {
                 let next_pos = (pos.0 + dx, pos.1 + dy);
-                if next_pos.0 >= 0 && next_pos.1 >= 0 {
-                    if is_valid_tool(tool, get_type(next_pos, depth, target, &mut erosion_levels)) {
+                if next_pos.0 >= 0 && next_pos.1 >= 0
+                    && is_valid_tool(tool, get_type(next_pos, depth, target, &mut erosion_levels)) {
                         let next_time = time + 1;
                         if dists
                             .get(&(next_pos, tool))
-                            .map_or(true, |&t| t > next_time)
+                            .is_none_or(|&t| t > next_time)
                         {
                             dists.insert((next_pos, tool), next_time);
                             pq.push(Reverse((next_time, next_pos, tool)));
                         }
                     }
-                }
             }
         }
         Ok(("No path found").to_string())

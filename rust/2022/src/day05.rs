@@ -1,5 +1,5 @@
 use anyhow::Result;
-use aoc_rust_common::Solution;
+use aoc_common::Solution;
 use std::str::FromStr;
 
 pub struct Day05;
@@ -36,11 +36,11 @@ impl FromStr for Shipment {
             num_stacks
         ];
         for line in lines.iter().rev().skip(1) {
-            for i in 0..num_stacks {
+            for (i, stack) in stacks.iter_mut().enumerate() {
                 let char_idx = 1 + i * 4;
                 if let Some(c) = line.chars().nth(char_idx) {
                     if c != ' ' {
-                        stacks[i].elements.push(c.to_string());
+                        stack.elements.push(c.to_string());
                     }
                 }
             }
@@ -129,4 +129,4 @@ fn parse(input: &str) -> Result<(Shipment, Vec<Instruction>)> {
     Ok((shipment, instructions))
 }
 
-aoc_rust_common::aoc_test!(Day05);
+aoc_common::aoc_test!(Day05);

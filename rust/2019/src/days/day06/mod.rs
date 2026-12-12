@@ -1,5 +1,5 @@
 use anyhow::Result;
-use aoc_rust_common::Solution;
+use aoc_common::Solution;
 use std::collections::HashMap;
 
 pub struct Day06;
@@ -26,7 +26,7 @@ impl Solution for Day06 {
         let path_you = get_path_to_com(&orbits, "YOU");
         let path_san = get_path_to_com(&orbits, "SAN");
 
-        let mut common = "";
+        let _common = "";
         for (i, p) in path_you.iter().enumerate() {
             if let Some(j) = path_san.iter().position(|x| x == p) {
                 return Ok((i + j).to_string());
@@ -67,4 +67,4 @@ fn get_path_to_com<'a>(orbits: &HashMap<&str, &'a str>, start: &str) -> Vec<&'a 
     path
 }
 
-aoc_rust_common::aoc_test!(Day06);
+aoc_common::aoc_test!(Day06);

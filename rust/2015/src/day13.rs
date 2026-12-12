@@ -1,5 +1,5 @@
 use anyhow::Result;
-use aoc_rust_common::Solution;
+use aoc_common::Solution;
 use iter_tools::Itertools;
 use rayon::prelude::*;
 use regex::Regex;
@@ -121,4 +121,4 @@ impl Solution for Day13 {
     }
 }
 
-aoc_rust_common::aoc_test!(Day13);
+aoc_common::aoc_test!(Day13);

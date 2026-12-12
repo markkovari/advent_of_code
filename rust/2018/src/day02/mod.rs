@@ -6,7 +6,7 @@ pub struct Day02;
 
 fn get_two_closest(of_ids: &[String]) -> (String, String) {
     let mut closest = (String::new(), String::new());
-    let mut min = usize::max_value();
+    let mut min = usize::MAX;
     for (i, id) in of_ids.iter().enumerate() {
         for (j, other) in of_ids.iter().enumerate() {
             if i == j {

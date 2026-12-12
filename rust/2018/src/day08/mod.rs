@@ -1,5 +1,5 @@
 use anyhow::Result;
-use aoc_rust_common::Solution;
+use aoc_common::Solution;
 
 pub struct Day08;
 
@@ -15,7 +15,7 @@ impl Solution for Day08 {
         // Use compile-time constants for layer size calculation
         const WIDTH: u32 = 25;
         const HEIGHT: u32 = 6;
-        const LAYER_SIZE: u32 = aoc_rust_common::layer_size(WIDTH, HEIGHT);
+        const LAYER_SIZE: u32 = aoc_common::layer_size(WIDTH, HEIGHT);
 
         let layers: Vec<&[u8]> = input.trim().as_bytes().chunks(LAYER_SIZE as usize).collect();
 
@@ -27,7 +27,7 @@ impl Solution for Day08 {
             if zeros < min_zeros {
                 min_zeros = zeros;
                 let ones = layer.iter().filter(|&&c| c == b'1').count();
-                let twos = layer.chars().filter(|&c| c == '2').count();
+                let twos = layer.iter().filter(|&&c| c == b'2').count();
                 result = ones * twos;
             }
         }
@@ -38,7 +38,7 @@ impl Solution for Day08 {
     fn part2(&self, input: &str) -> Result<String> {
         const WIDTH: u32 = 25;
         const HEIGHT: u32 = 6;
-        const LAYER_SIZE: u32 = aoc_rust_common::layer_size(WIDTH, HEIGHT);
+        const LAYER_SIZE: u32 = aoc_common::layer_size(WIDTH, HEIGHT);
 
         let mut final_image = vec![b'2'; LAYER_SIZE as usize];
 
@@ -56,12 +56,11 @@ impl Solution for Day08 {
                 let pixel = final_image[(y * WIDTH + x) as usize];
                 output.push(if pixel == b'1' { '#' } else { ' ' });
             }
-            output.push('
-');
+            output.push('\n');
         }
 
         Ok(output.trim_end().to_string())
     }
 }
 
-aoc_rust_common::aoc_test!(Day08);
+aoc_common::aoc_test!(Day08);

@@ -1,5 +1,5 @@
 use anyhow::Result;
-use aoc_rust_common::Solution;
+use aoc_common::Solution;
 use sscanf::sscanf;
 use std::collections::HashMap;
 
@@ -199,4 +199,4 @@ fn max_pressure_two<'a>(
     res
 }
 
-aoc_rust_common::aoc_test!(Day16);
+aoc_common::aoc_test!(Day16);

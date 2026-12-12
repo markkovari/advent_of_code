@@ -1,5 +1,5 @@
 use anyhow::Result;
-use aoc_rust_common::Solution;
+use aoc_common::Solution;
 use std::collections::{HashMap, HashSet};
 
 pub struct Day17;
@@ -175,4 +175,4 @@ fn solve_remainder(
     height
 }
 
-aoc_rust_common::aoc_test!(Day17);
+aoc_common::aoc_test!(Day17);

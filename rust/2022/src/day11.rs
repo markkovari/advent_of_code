@@ -1,5 +1,5 @@
 use anyhow::Result;
-use aoc_rust_common::Solution;
+use aoc_common::Solution;
 use std::collections::VecDeque;
 
 pub struct Day11;
@@ -80,7 +80,7 @@ fn solve(input: &str, rounds: usize, part1: bool) -> usize {
                     worry %= common_divisor;
                 }
 
-                let target = if worry % monkeys[i].div == 0 {
+                let target = if worry.is_multiple_of(monkeys[i].div) {
                     monkeys[i].if_true
                 } else {
                     monkeys[i].if_false
@@ -111,4 +111,4 @@ impl Solution for Day11 {
     }
 }
 
-aoc_rust_common::aoc_test!(Day11);
+aoc_common::aoc_test!(Day11);

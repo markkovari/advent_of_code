@@ -22,7 +22,7 @@ impl Solution for Day12 {
         let (initial_state, rules) = parse_input(input);
         // After ~100 generations, the pattern stabilizes and shifts right by 1 pot each generation.
         // The sum increases by a fixed amount each time.
-        let val_100 = run_simulation(initial_state.clone(), rules.clone(), 100);
+        let val_100 = run_simulation(initial_state.clone(), rules, 100);
         let val_101 = run_simulation(initial_state, rules, 101);
         let diff = val_101 - val_100;
         let result = val_100 + (50_000_000_000 - 100) * diff;

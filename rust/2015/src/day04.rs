@@ -1,6 +1,5 @@
 use anyhow::Result;
-use aoc_rust_common::Solution;
-use md5;
+use aoc_common::Solution;
 
 pub struct Day04;
 
@@ -41,4 +40,4 @@ impl Solution for Day04 {
     }
 }
 
-aoc_rust_common::aoc_test!(Day04);
+aoc_common::aoc_test!(Day04);

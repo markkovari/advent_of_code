@@ -1,5 +1,5 @@
 use anyhow::Result;
-use aoc_rust_common::Solution;
+use aoc_common::Solution;
 
 pub struct Day01;
 
@@ -63,4 +63,4 @@ fn get_mixed_up_digits(line: &str) -> Vec<u32> {
     digits
 }
 
-aoc_rust_common::aoc_test!(Day01, "54573", "54591");
+aoc_common::aoc_test!(Day01, "54573", "54591");

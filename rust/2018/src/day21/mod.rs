@@ -21,23 +21,21 @@ impl Solution for Day21 {
         // The value in register 5 when instruction 28 (eqrr 5 0 2) is first hit.
         // After decompiling, this happens when a specific value is generated.
         // This is the first value checked against r0, so it's the answer for part 1.
-        let mut r5: u64 = 0;
+        // First pass of the outer loop, starting from r5 = 0.
+        let mut r3: u64 = 65536;
+        let mut r5: u64 = 1533496;
         loop {
-            let mut r3: u64 = r5 | 65536;
-            r5 = 1533496;
-            loop {
-                let r2 = r3 & 255;
-                r5 += r2;
-                r5 &= 16777215;
-                r5 *= 65899;
-                r5 &= 16777215;
-                if r3 < 256 {
-                    // This is the value that will be compared to r0.
-                    // For part 1, we want the first such value.
-                    return Ok((r5).to_string());
-                }
-                r3 /= 256;
+            let r2 = r3 & 255;
+            r5 += r2;
+            r5 &= 16777215;
+            r5 *= 65899;
+            r5 &= 16777215;
+            if r3 < 256 {
+                // This is the value that will be compared to r0.
+                // For part 1, we want the first such value.
+                return Ok(r5.to_string());
             }
+            r3 /= 256;
         }
     }
 

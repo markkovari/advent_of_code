@@ -1,6 +1,6 @@
 use anyhow::Result;
-use aoc_rust_common::Point;
-use aoc_rust_common::Solution;
+use aoc_common::Point;
+use aoc_common::Solution;
 use std::collections::{HashMap, HashSet};
 
 pub struct Day03;
@@ -79,4 +79,4 @@ fn get_path(wire: &[&str]) -> HashMap<Point, i32> {
     path
 }
 
-aoc_rust_common::aoc_test!(Day03);
+aoc_common::aoc_test!(Day03);

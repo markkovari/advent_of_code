@@ -1,5 +1,5 @@
 use anyhow::Result;
-use aoc_rust_common::Solution;
+use aoc_common::Solution;
 
 pub struct Day03;
 
@@ -82,4 +82,4 @@ where
     i32::from_str_radix(current_lines[0], 2).unwrap()
 }
 
-aoc_rust_common::aoc_test!(Day03);
+aoc_common::aoc_test!(Day03);

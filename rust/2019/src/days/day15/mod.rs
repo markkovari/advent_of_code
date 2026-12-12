@@ -1,6 +1,6 @@
 use crate::utils::intcode::{growing_memory, VM};
 use anyhow::Result;
-use aoc_rust_common::{bfs, Direction, Point, Solution};
+use aoc_common::{bfs, Direction, Point, Solution};
 use std::collections::HashMap;
 
 pub struct Day15;
@@ -69,7 +69,7 @@ fn explore_map(input: &str) -> Result<(HashMap<Point, Tile>, Point)> {
         .collect();
     let mut vm = VM::new(growing_memory(memory));
     let mut map = HashMap::new();
-    let mut pos = Point::new(0, 0);
+    let pos = Point::new(0, 0);
     let mut oxygen_pos = Point::new(0, 0);
     map.insert(pos, Tile::Open);
 
@@ -149,4 +149,4 @@ fn explore_map(input: &str) -> Result<(HashMap<Point, Tile>, Point)> {
     Ok((map, oxygen_pos))
 }
 
-aoc_rust_common::aoc_test!(Day15);
+aoc_common::aoc_test!(Day15);

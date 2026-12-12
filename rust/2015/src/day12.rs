@@ -1,5 +1,5 @@
 use anyhow::Result;
-use aoc_rust_common::Solution;
+use aoc_common::Solution;
 use serde_json::Value;
 
 pub struct Day12;
@@ -47,4 +47,4 @@ impl Solution for Day12 {
     }
 }
 
-aoc_rust_common::aoc_test!(Day12);
+aoc_common::aoc_test!(Day12);

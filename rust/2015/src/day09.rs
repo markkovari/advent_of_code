@@ -1,5 +1,5 @@
 use anyhow::Result;
-use aoc_rust_common::Solution;
+use aoc_common::Solution;
 use iter_tools::Itertools;
 use rayon::prelude::*;
 use std::collections::HashMap;
@@ -90,4 +90,4 @@ impl Solution for Day09 {
     }
 }
 
-aoc_rust_common::aoc_test!(Day09);
+aoc_common::aoc_test!(Day09);

@@ -137,8 +137,8 @@ impl Solution for Day13 {
         loop {
             carts.sort_by_key(|c| c.pos);
             let mut positions = carts.iter().map(|c| c.pos).collect::<HashSet<_>>();
-            for i in 0..carts.len() {
-                let cart = carts[i];
+            for slot in carts.iter_mut() {
+                let cart = *slot;
                 positions.remove(&cart.pos);
 
                 let mut next_pos = cart.pos;
@@ -164,7 +164,7 @@ impl Solution for Day13 {
                     }
                     _ => {}
                 }
-                carts[i] = next_cart;
+                *slot = next_cart;
             }
         }
     }

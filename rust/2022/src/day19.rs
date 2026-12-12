@@ -1,5 +1,5 @@
 use anyhow::Result;
-use aoc_rust_common::Solution;
+use aoc_common::Solution;
 use std::collections::VecDeque;
 
 pub struct Day19;
@@ -41,7 +41,7 @@ fn max_geodes(blueprint: &[[u16; 4]; 4], max_time: u16) -> u16 {
                 .map(|idx| match costs[idx] {
                     cost if cost <= inventory[idx] => 0,
                     _ if bots[idx] == 0 => max_time + 1,
-                    cost => (cost - inventory[idx] + bots[idx] - 1) / bots[idx],
+                    cost => (cost - inventory[idx]).div_ceil(bots[idx]),
                 })
                 .max()
                 .unwrap();
@@ -137,4 +137,4 @@ impl Solution for Day19 {
     }
 }
 
-aoc_rust_common::aoc_test!(Day19);
+aoc_common::aoc_test!(Day19);

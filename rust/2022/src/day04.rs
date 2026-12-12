@@ -1,5 +1,5 @@
 use anyhow::Result;
-use aoc_rust_common::Solution;
+use aoc_common::Solution;
 use std::str::FromStr;
 
 pub struct Day04;
@@ -76,4 +76,4 @@ fn parse_ranges(line: &str) -> Result<(Range, Range)> {
     Ok((r1, r2))
 }
 
-aoc_rust_common::aoc_test!(Day04);
+aoc_common::aoc_test!(Day04);

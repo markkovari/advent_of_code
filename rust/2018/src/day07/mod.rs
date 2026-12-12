@@ -49,7 +49,7 @@ impl Solution for Day07 {
                 .filter(|s| {
                     requirements
                         .get(s)
-                        .map_or(true, |reqs| reqs.is_subset(&done))
+                        .is_none_or(|reqs| reqs.is_subset(&done))
                 })
                 .copied()
                 .collect();
@@ -68,7 +68,7 @@ impl Solution for Day07 {
     fn part2(&self, input: &str) -> Result<String> {
         let (all_steps, requirements) = get_deps(input);
         let mut done: HashSet<Step> = HashSet::new();
-        let mut workers = vec![(0, '.'); 5]; // (time_free, step)
+        let mut workers = [(0, '.'); 5]; // (time_free, step)
         let mut time = 0;
         let base_duration = if input.lines().count() < 10 { 0 } else { 60 };
 
@@ -79,7 +79,7 @@ impl Solution for Day07 {
                 .filter(|s| {
                     requirements
                         .get(s)
-                        .map_or(true, |reqs| reqs.is_subset(&done))
+                        .is_none_or(|reqs| reqs.is_subset(&done))
                 })
                 .copied()
                 .collect();
