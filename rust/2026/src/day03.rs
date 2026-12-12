@@ -5,60 +5,6 @@ pub struct Day03;
 
 const TREE: char = '#';
 
-/// The grid's border read clockwise from the top-left corner:
-/// top row → right column → bottom row (reversed) → left column (upwards).
-pub fn get_outer_line(input: Vec<Vec<String>>) -> String {
-    let rows = input.len();
-    let cols = input.first().map_or(0, |row| row.len());
-    if rows == 0 || cols == 0 {
-        return String::new();
-    }
-
-    let mut line = String::new();
-    for c in 0..cols {
-        line.push_str(&input[0][c]);
-    }
-    for r in 1..rows {
-        line.push_str(&input[r][cols - 1]);
-    }
-    // a single row has no separate bottom edge, a single column no separate left edge
-    if rows > 1 {
-        for c in (0..cols - 1).rev() {
-            line.push_str(&input[rows - 1][c]);
-        }
-    }
-    if cols > 1 {
-        for r in (1..rows - 1).rev() {
-            line.push_str(&input[r][0]);
-        }
-    }
-    line
-}
-
-pub fn check_if_square_tree(input: String, size: usize) -> bool {
-    check_if_square_tree_with_offset(input, size,0)
-}
-
-pub fn check_if_square_tree_rotation(input: String, size: usize) -> usize {
-    let mut rotated_square_count =0;
-    // offset size-1 lands on the same corners as offset 0, so stop before it
-    for i in 0..size.saturating_sub(1) {
-        if check_if_square_tree_with_offset(input.clone(), size,i){
-            rotated_square_count += 1;
-        }
-    }
-    rotated_square_count
-}
-
-pub fn check_if_square_tree_with_offset(input: String, size: usize, offset:usize) -> bool {
-    if size == 1 {
-        return input.starts_with(TREE); // step_by(0) would panic
-    }
-    // corners sit at offset, offset + (size-1), offset + 2*(size-1), offset + 3*(size-1)
-    input.chars().skip(offset).step_by(size - 1).take(4).all(|c| c == TREE)
-}
-
-
 impl Solution for Day03 {
     fn year(&self) -> u32 {
         2026
@@ -93,18 +39,19 @@ impl Solution for Day03 {
     fn part2(&self, input: &str) -> Result<String> {
         let grid: Vec<&[u8]> = input.lines().map(|l| l.trim().as_bytes()).collect();
         let rows = grid.len();
+        let tree = |r: usize, c: usize| grid[r][c] == TREE as u8;
 
         let mut squares = 0;
         for i in 0..rows {
             let cols = grid[i].len();
             for j in 0..cols {
-                // every bounding square with its top-left corner at (i, j) that still fits
-                for size in 2..=(rows - i).min(cols - j) {
-                    let sub: Vec<Vec<String>> = grid[i..i + size]
-                        .iter()
-                        .map(|r| r[j..j + size].iter().map(|&b| (b as char).to_string()).collect())
-                        .collect();
-                    squares += check_if_square_tree_rotation(get_outer_line(sub), size);
+                for d in 1..(rows - i).min(cols - j) {
+                    // k = 0 is the straight square, k > 0 the rotated ones in this bounding square
+                    for k in 0..d {
+                        if tree(i, j + k) && tree(i + k, j + d) && tree(i + d, j + d - k) && tree(i + d - k, j) {
+                            squares += 1;
+                        }
+                    }
                 }
             }
         }
@@ -192,14 +139,6 @@ mod test {
 #######
 #######
 #######"#;
-
-    #[test]
-    fn square_corners() {
-        assert!(check_if_square_tree("#..#..#..#..".to_string(), 4));
-        assert!(!check_if_square_tree("#..#..#.....".to_string(), 4));
-        assert!(check_if_square_tree("#".to_string(), 1));
-        assert!(!check_if_square_tree(".".to_string(), 1));
-    }
 
     #[test]
     fn part1_example() {
