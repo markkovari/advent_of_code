@@ -31,7 +31,7 @@ impl Solution for Day16 {
         let start = "AA";
 
         let mut memo = HashMap::new();
-        Ok(max_pressure(start, 30, 0, &non_zero, &dists, &valves, &mut memo).to_string())
+        Ok(max_pressure(start, 30, 0, false, &non_zero, &dists, &valves, &mut memo).to_string())
     }
 
     fn part2(&self, input: &str) -> Result<String> {
@@ -45,10 +45,7 @@ impl Solution for Day16 {
         let start = "AA";
 
         let mut memo = HashMap::new();
-        Ok(max_pressure_two(
-            start, start, 26, 26, 0, &non_zero, &dists, &valves, &mut memo,
-        )
-        .to_string())
+        Ok(max_pressure(start, 26, 0, true, &non_zero, &dists, &valves, &mut memo).to_string())
     }
 }
 
@@ -93,24 +90,29 @@ fn compute_dists<'a>(valves: &'a [Valve<'a>]) -> HashMap<(&'a str, &'a str), u16
     dists
 }
 
+/// With `elephant_next`, the elephant starts over from AA with 26 minutes once
+/// this worker stops. Only the opened valves link the two, so order is irrelevant.
+#[allow(clippy::too_many_arguments)]
 fn max_pressure<'a>(
     curr: &'a str,
     time: u16,
     opened: u32,
+    elephant_next: bool,
     non_zero: &[&'a str],
     dists: &HashMap<(&'a str, &'a str), u16>,
     valves: &[Valve<'a>],
-    memo: &mut HashMap<(&'a str, u16, u32), u16>,
+    memo: &mut HashMap<(&'a str, u16, u32, bool), u16>,
 ) -> u16 {
-    if time == 0 {
-        return 0;
-    }
-    let key = (curr, time, opened);
+    let key = (curr, time, opened, elephant_next);
     if let Some(&res) = memo.get(&key) {
         return res;
     }
 
-    let mut res = 0;
+    let mut res = if elephant_next {
+        max_pressure("AA", 26, opened, false, non_zero, dists, valves, memo)
+    } else {
+        0
+    };
     for (i, &next) in non_zero.iter().enumerate() {
         if (opened & (1 << i)) == 0 {
             if let Some(&dist) = dists.get(&(curr, next)) {
@@ -122,6 +124,7 @@ fn max_pressure<'a>(
                                 next,
                                 time - dist - 1,
                                 opened | (1 << i),
+                                elephant_next,
                                 non_zero,
                                 dists,
                                 valves,
@@ -136,67 +139,16 @@ fn max_pressure<'a>(
     res
 }
 
-fn max_pressure_two<'a>(
-    curr1: &'a str,
-    curr2: &'a str,
-    time1: u16,
-    time2: u16,
-    opened: u32,
-    non_zero: &[&'a str],
-    dists: &HashMap<(&'a str, &'a str), u16>,
-    valves: &[Valve<'a>],
-    memo: &mut HashMap<(&'a str, &'a str, u16, u16, u32), u16>,
-) -> u16 {
-    let key = (curr1, curr2, time1, time2, opened);
-    if let Some(&res) = memo.get(&key) {
-        return res;
-    }
+#[cfg(test)]
+mod test {
+    use super::*;
 
-    let mut res = 0;
-    for (i, &next) in non_zero.iter().enumerate() {
-        if (opened & (1 << i)) == 0 {
-            if let Some(&dist1) = dists.get(&(curr1, next)) {
-                if time1 > dist1 + 1 {
-                    let flow = valves.iter().find(|v| v.name == next).unwrap().flow;
-                    res = res.max(
-                        flow * (time1 - dist1 - 1)
-                            + max_pressure_two(
-                                next,
-                                curr2,
-                                time1 - dist1 - 1,
-                                time2,
-                                opened | (1 << i),
-                                non_zero,
-                                dists,
-                                valves,
-                                memo,
-                            ),
-                    );
-                }
-            }
-            if let Some(&dist2) = dists.get(&(curr2, next)) {
-                if time2 > dist2 + 1 {
-                    let flow = valves.iter().find(|v| v.name == next).unwrap().flow;
-                    res = res.max(
-                        flow * (time2 - dist2 - 1)
-                            + max_pressure_two(
-                                curr1,
-                                next,
-                                time1,
-                                time2 - dist2 - 1,
-                                opened | (1 << i),
-                                non_zero,
-                                dists,
-                                valves,
-                                memo,
-                            ),
-                    );
-                }
-            }
-        }
+    #[test]
+    fn examples() {
+        let input = include_str!("../../../inputs/2022/16/test.txt");
+        assert_eq!(Day16.part1(input).unwrap(), "1651");
+        assert_eq!(Day16.part2(input).unwrap(), "1707");
     }
-    memo.insert(key, res);
-    res
 }
 
 aoc_common::aoc_test!(Day16);
