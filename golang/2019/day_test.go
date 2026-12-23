@@ -6,7 +6,7 @@ import (
 )
 
 func TestReadCommands(t *testing.T) {
-	content, err := os.ReadFile("../inputs/15/prod.txt")
+	content, err := os.ReadFile("../../inputs/2019/prod.txt")
 	if err != nil {
 		t.Fatalf("cannot read inputs, %v+", err)
 	}
@@ -17,7 +17,7 @@ func TestReadCommands(t *testing.T) {
 	}
 
 	expectedExampleLen := 8
-	exampleContent, err := os.ReadFile("../inputs/15/test.txt")
+	exampleContent, err := os.ReadFile("../../inputs/2019/test.txt")
 	if err != nil {
 		t.Fatalf("cannot read inputs, %v+", err)
 	}
@@ -29,7 +29,7 @@ func TestReadCommands(t *testing.T) {
 
 func TestDay15(t *testing.T) {
 	d := Day15{}
-	content, err := os.ReadFile("../inputs/15/prod.txt")
+	content, err := os.ReadFile("../../inputs/2019/prod.txt")
 	if err != nil {
 		t.Fatalf("Could not read input: %v", err)
 	}

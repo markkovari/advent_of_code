@@ -10,18 +10,18 @@ test-all:
 
 # Run all Rust tests
 test-rust:
-    @for project in 2015 2018 2019 2020 2021 2022 2023 2025 runner; do \
+    @for project in 2015 2018 2019 2020 2021 2022 2023 2025 2026 runner; do \
         just test-project-rust $project; \
     done
 
 # Run a specific Rust project
 test-project-rust project:
     @mkdir -p .cache/rust
-    @SAFE_NAME=$(echo {{project}} | tr '/' '_')
     @# Hash the project dir AND the shared rust library
-    @HASH=$(find rust/{{project}} rust/common -type f -not -path "*/target/*" -not -path "*/.git/*" 2>/dev/null | sort | xargs shasum -a 256 | shasum -a 256 | awk '{print $1}')
-    @if [ -z "$HASH" ]; then HASH="empty"; fi
-    @if [ -f .cache/rust/$SAFE_NAME.success ] && [ "$(cat .cache/rust/$SAFE_NAME.success)" = "$HASH" ]; then \
+    @SAFE_NAME=$(echo {{project}} | tr '/' '_'); \
+    HASH=$(find rust/{{project}} rust/common -type f -not -path "*/target/*" -not -path "*/.git/*" 2>/dev/null | sort | xargs shasum -a 256 | shasum -a 256 | awk '{print $1}'); \
+    if [ -z "$HASH" ]; then HASH="empty"; fi; \
+    if [ -f .cache/rust/$SAFE_NAME.success ] && [ "$(cat .cache/rust/$SAFE_NAME.success)" = "$HASH" ]; then \
         echo "✅ Rust: {{project}} (Cached)"; \
     else \
         echo "🚀 Rust: Running {{project}}..."; \
@@ -39,11 +39,11 @@ test-go:
 # Run a specific Go project
 test-project-go project:
     @mkdir -p .cache/go
-    @SAFE_NAME=$(echo {{project}} | tr '/' '_')
     @# Hash the project dir AND the shared go library
-    @HASH=$(find golang/{{project}} golang/common -type f -not -path "*/.git/*" 2>/dev/null | sort | xargs shasum -a 256 | shasum -a 256 | awk '{print $1}')
-    @if [ -z "$HASH" ]; then HASH="empty"; fi
-    @if [ -f .cache/go/$SAFE_NAME.success ] && [ "$(cat .cache/go/$SAFE_NAME.success)" = "$HASH" ]; then \
+    @SAFE_NAME=$(echo {{project}} | tr '/' '_'); \
+    HASH=$(find golang/{{project}} golang/common -type f -not -path "*/.git/*" 2>/dev/null | sort | xargs shasum -a 256 | shasum -a 256 | awk '{print $1}'); \
+    if [ -z "$HASH" ]; then HASH="empty"; fi; \
+    if [ -f .cache/go/$SAFE_NAME.success ] && [ "$(cat .cache/go/$SAFE_NAME.success)" = "$HASH" ]; then \
         echo "✅ Go: {{project}} (Cached)"; \
     else \
         echo "🚀 Go: Running {{project}}..."; \
@@ -61,10 +61,10 @@ test-zig:
 # Run a specific Zig project
 test-project-zig project:
     @mkdir -p .cache/zig
-    @SAFE_NAME=$(echo {{project}} | tr '/' '_')
-    @HASH=$(find zig/{{project}} -type f -not -path "*/.zig-cache/*" -not -path "*/zig-out/*" -not -path "*/.git/*" 2>/dev/null | sort | xargs shasum -a 256 | shasum -a 256 | awk '{print $1}')
-    @if [ -z "$HASH" ]; then HASH="empty"; fi
-    @if [ -f .cache/zig/$SAFE_NAME.success ] && [ "$(cat .cache/zig/$SAFE_NAME.success)" = "$HASH" ]; then \
+    @SAFE_NAME=$(echo {{project}} | tr '/' '_'); \
+    HASH=$(find zig/{{project}} -type f -not -path "*/.zig-cache/*" -not -path "*/zig-out/*" -not -path "*/.git/*" 2>/dev/null | sort | xargs shasum -a 256 | shasum -a 256 | awk '{print $1}'); \
+    if [ -z "$HASH" ]; then HASH="empty"; fi; \
+    if [ -f .cache/zig/$SAFE_NAME.success ] && [ "$(cat .cache/zig/$SAFE_NAME.success)" = "$HASH" ]; then \
         echo "✅ Zig: {{project}} (Cached)"; \
     else \
         echo "🚀 Zig: Running {{project}}..."; \
