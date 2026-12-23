@@ -1,8 +1,8 @@
 const std = @import("std");
 
-pub fn main() !void {
-    const allocator = std.heap.page_allocator;
-    const input = try std.fs.cwd().readFileAlloc(allocator, "../../inputs/2021/2/prod.txt", 1024 * 1024);
+pub fn main(init: std.process.Init) !void {
+    const allocator = init.gpa;
+    const input = try std.Io.Dir.cwd().readFileAlloc(init.io, "../../inputs/2021/2/prod.txt", allocator, .unlimited);
     defer allocator.free(input);
 
     const p1 = try part1(input);
@@ -52,8 +52,10 @@ fn part2(input: []const u8) !u32 {
     return x * y;
 }
 
-test "day 2 prod" {
-    const input = @embedFile("../../../../inputs/2021/2021/2/prod.txt");
+test "day 2 example" {
+    const allocator = std.testing.allocator;
+    const input = try std.Io.Dir.cwd().readFileAlloc(std.testing.io, "../../inputs/2021/2/test.txt", allocator, .unlimited);
+    defer allocator.free(input);
     try std.testing.expectEqual(@as(u32, 150), try part1(input));
     try std.testing.expectEqual(@as(u32, 900), try part2(input));
 }

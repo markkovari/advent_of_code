@@ -254,16 +254,20 @@ impl<M: Memory> VM<M> {
         FI: FnMut() -> Result<Value>,
         FO: FnMut(Value) -> Result<()>,
     {
-        self.run_all_async(|io_op| {
+        // run_all_async returns after every output, so resume it until it halts.
+        while !self.run_all_async(|io_op| {
             match io_op {
                 IoOperation::Read(out) => *out = Some(read()?),
                 IoOperation::Write(value) => write(value)?,
             }
             Ok(())
-        })
-        .map(|_| ())
+        })? {}
+        Ok(())
     }
 
+    /// Runs until the program halts (`true`), or until it has written an output
+    /// or `io` has no input for it (`false`). The last output stays in
+    /// `registers.pending_out`.
     pub fn run_all_async<F>(&mut self, mut io: F) -> Result<bool>
     where
         F: FnMut(IoOperation) -> Result<()>,
@@ -284,7 +288,6 @@ impl<M: Memory> VM<M> {
                 }
                 State::Writing => {
                     io(IoOperation::Write(self.registers.pending_out.unwrap()))?;
-                    self.registers.pending_out = None;
                     self.state = State::Idle;
                     break Ok(false);
                 }

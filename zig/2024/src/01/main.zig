@@ -4,7 +4,8 @@ const expect = std.testing.expect;
 const expectEqual = std.testing.expectEqual;
 
 pub fn read_file(path: []const u8, allocator: Allocator) anyerror![]u8 {
-    return try std.fs.cwd().readFileAlloc(
+    return try std.Io.Dir.cwd().readFileAlloc(
+        std.testing.io,
         path,
         allocator,
         std.Io.Limit.unlimited,
@@ -51,7 +52,7 @@ pub fn get_number_pairs_of_lines(
 ) anyerror!std.ArrayList([2]u32) {
     // The type of the ArrayList elements is the fixed-size pair [2]u32
     const PairList = std.ArrayList([2]u32);
-    var pairs: PairList = .{};
+    var pairs: PairList = .empty;
 
     // Ensure memory is freed if we encounter an error during parsing
     errdefer pairs.deinit(allocator);
@@ -107,9 +108,9 @@ fn get_solution(allocator: Allocator, content: []const u8) anyerror!u32 {
     defer pairs.deinit(allocator);
 
     // Create left and right arrays
-    var left: std.ArrayList(u32) = .{};
+    var left: std.ArrayList(u32) = .empty;
     defer left.deinit(allocator);
-    var right: std.ArrayList(u32) = .{};
+    var right: std.ArrayList(u32) = .empty;
     defer right.deinit(allocator);
 
     // Populate left and right arrays
@@ -148,7 +149,7 @@ pub fn count_frequency(allocator: Allocator, numbers: [] const u8) anyerror!std.
 
 test "test example is 11" {
     const ta = std.testing.allocator;
-    const content = try read_file("./data/01/example", ta);
+    const content = try read_file("../../inputs/2024/1/test.txt", ta);
     defer ta.free(content);
     const solution = try get_solution(ta, content);
     try expect(solution == 11);
@@ -156,7 +157,7 @@ test "test example is 11" {
 
 test "test inputs solution is is 1970720" {
     const ta = std.testing.allocator;
-    const content = try read_file("./data/01/input", ta);
+    const content = try read_file("../../inputs/2024/1/prod.txt", ta);
     defer ta.free(content);
     const solution = try get_solution(ta, content);
     try expectEqual(solution, 1970720);

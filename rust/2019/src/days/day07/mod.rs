@@ -1,4 +1,4 @@
-use crate::utils::intcode::{growing_memory, VM};
+use crate::utils::intcode::{growing_memory, IoOperation, VM};
 use anyhow::Result;
 use aoc_common::Solution;
 use itertools::Itertools;
@@ -45,33 +45,24 @@ impl Solution for Day07 {
             .collect();
         let mut max_signal = 0;
         for phases in (5..10).permutations(5) {
-            let mut vms: Vec<_> = (0..5)
-                .map(|i| {
-                    let mut vm = VM::new(growing_memory(memory.clone()));
-                    vm.registers.pending_in = Some(phases[i]);
-                    vm
-                })
+            // Each amplifier reads its phase once, then one signal per round.
+            let mut amplifiers: Vec<_> = phases
+                .into_iter()
+                .map(|phase| (VM::new(growing_memory(memory.clone())), Some(phase)))
                 .collect();
-            
+
             let mut signal = 0;
             let mut halted = false;
             while !halted {
-                for i in 0..5 {
-                    vms[i].registers.pending_in = Some(signal);
-                    // Run until it either halts or yields after writing
-                    while vms[i].state != crate::utils::intcode::State::Halted {
-                        if vms[i].run_all_async(|_| Ok(()))? {
-                            // Returned true -> Halted
-                            break;
+                for (vm, phase) in &mut amplifiers {
+                    let mut inputs = phase.take().into_iter().chain([signal]);
+                    halted = vm.run_all_async(|op| {
+                        match op {
+                            IoOperation::Read(input) => *input = inputs.next(),
+                            IoOperation::Write(output) => signal = output,
                         }
-                        if let Some(out) = vms[i].registers.pending_out.take() {
-                            signal = out;
-                            break;
-                        }
-                    }
-                    if i == 4 && vms[4].state == crate::utils::intcode::State::Halted {
-                        halted = true;
-                    }
+                        Ok(())
+                    })?;
                 }
             }
             max_signal = max_signal.max(signal);

@@ -4,7 +4,8 @@ const expect = std.testing.expect;
 const expectEqual = std.testing.expectEqual;
 
 pub fn read_file(path: []const u8, allocator: Allocator) anyerror![]u8 {
-    return try std.fs.cwd().readFileAlloc(
+    return try std.Io.Dir.cwd().readFileAlloc(
+        std.testing.io,
         path,
         allocator,
         std.Io.Limit.unlimited,
@@ -70,7 +71,7 @@ fn count_word_occurrences(
     word: []const u8,
 ) anyerror!u32 {
     // Parse the grid into lines
-    var lines: std.ArrayList([]const u8) = .{};
+    var lines: std.ArrayList([]const u8) = .empty;
     defer lines.deinit(allocator);
 
     var line_it = std.mem.splitAny(u8, content, "\n");
@@ -136,7 +137,7 @@ fn check_x_mas(grid: []const []const u8, center_row: usize, center_col: usize) b
 
 fn count_x_mas(allocator: Allocator, content: []const u8) anyerror!u32 {
     // Parse the grid into lines
-    var lines: std.ArrayList([]const u8) = .{};
+    var lines: std.ArrayList([]const u8) = .empty;
     defer lines.deinit(allocator);
 
     var line_it = std.mem.splitAny(u8, content, "\n");
@@ -168,7 +169,7 @@ fn get_solution_part2(allocator: Allocator, content: []const u8) anyerror!u32 {
 
 test "test example is 18" {
     const ta = std.testing.allocator;
-    const content = try read_file("./data/04/example", ta);
+    const content = try read_file("../../inputs/2024/4/test.txt", ta);
     defer ta.free(content);
     const solution = try get_solution(ta, content);
     try expectEqual(solution, 18);
@@ -216,7 +217,7 @@ test "check_word finds SAMX backwards" {
 
 test "test input solution" {
     const ta = std.testing.allocator;
-    const content = try read_file("./data/04/input", ta);
+    const content = try read_file("../../inputs/2024/4/prod.txt", ta);
     defer ta.free(content);
     const solution = try get_solution(ta, content);
     std.debug.print("Part 1 solution: {}\n", .{solution});
@@ -224,7 +225,7 @@ test "test input solution" {
 
 test "test example part 2 is 9" {
     const ta = std.testing.allocator;
-    const content = try read_file("./data/04/example", ta);
+    const content = try read_file("../../inputs/2024/4/test.txt", ta);
     defer ta.free(content);
     const solution = try get_solution_part2(ta, content);
     try expectEqual(solution, 9);
@@ -252,7 +253,7 @@ test "check_x_mas finds reversed X pattern" {
 
 test "test input solution part 2" {
     const ta = std.testing.allocator;
-    const content = try read_file("./data/04/input", ta);
+    const content = try read_file("../../inputs/2024/4/prod.txt", ta);
     defer ta.free(content);
     const solution = try get_solution_part2(ta, content);
     std.debug.print("Part 2 solution: {}\n", .{solution});
