@@ -36,7 +36,7 @@ func TestDay01(t *testing.T) {
 	d := day01.Solver{}
 	input, err := os.ReadFile(fmt.Sprintf("../../inputs/2017/%d/prod.txt", 1))
 	if err != nil {
-		t.Skipf("input not in repo: %v", err)
+		t.Fatalf("Could not read input: %v", err)
 	}
 	inputStr := string(input)
 
@@ -60,7 +60,7 @@ func TestDay02(t *testing.T) {
 	d := day02.Solver{}
 	input, err := os.ReadFile(fmt.Sprintf("../../inputs/2017/%d/prod.txt", 2))
 	if err != nil {
-		t.Skipf("input not in repo: %v", err)
+		t.Fatalf("Could not read input: %v", err)
 	}
 	inputStr := string(input)
 
@@ -84,7 +84,7 @@ func TestDay03(t *testing.T) {
 	d := day03.Solver{}
 	input, err := os.ReadFile(fmt.Sprintf("../../inputs/2017/%d/prod.txt", 3))
 	if err != nil {
-		t.Skipf("input not in repo: %v", err)
+		t.Fatalf("Could not read input: %v", err)
 	}
 	inputStr := string(input)
 
@@ -108,7 +108,7 @@ func TestDay04(t *testing.T) {
 	d := day04.Solver{}
 	input, err := os.ReadFile(fmt.Sprintf("../../inputs/2017/%d/prod.txt", 4))
 	if err != nil {
-		t.Skipf("input not in repo: %v", err)
+		t.Fatalf("Could not read input: %v", err)
 	}
 	inputStr := string(input)
 
@@ -132,7 +132,7 @@ func TestDay05(t *testing.T) {
 	d := day05.Solver{}
 	input, err := os.ReadFile(fmt.Sprintf("../../inputs/2017/%d/prod.txt", 5))
 	if err != nil {
-		t.Skipf("input not in repo: %v", err)
+		t.Fatalf("Could not read input: %v", err)
 	}
 	inputStr := string(input)
 
@@ -156,7 +156,7 @@ func TestDay06(t *testing.T) {
 	d := day06.Solver{}
 	input, err := os.ReadFile(fmt.Sprintf("../../inputs/2017/%d/prod.txt", 6))
 	if err != nil {
-		t.Skipf("input not in repo: %v", err)
+		t.Fatalf("Could not read input: %v", err)
 	}
 	inputStr := string(input)
 
@@ -180,7 +180,7 @@ func TestDay07(t *testing.T) {
 	d := day07.Solver{}
 	input, err := os.ReadFile(fmt.Sprintf("../../inputs/2017/%d/prod.txt", 7))
 	if err != nil {
-		t.Skipf("input not in repo: %v", err)
+		t.Fatalf("Could not read input: %v", err)
 	}
 	inputStr := string(input)
 
@@ -204,7 +204,7 @@ func TestDay08(t *testing.T) {
 	d := day08.Solver{}
 	input, err := os.ReadFile(fmt.Sprintf("../../inputs/2017/%d/prod.txt", 8))
 	if err != nil {
-		t.Skipf("input not in repo: %v", err)
+		t.Fatalf("Could not read input: %v", err)
 	}
 	inputStr := string(input)
 
@@ -228,7 +228,7 @@ func TestDay09(t *testing.T) {
 	d := day09.Solver{}
 	input, err := os.ReadFile(fmt.Sprintf("../../inputs/2017/%d/prod.txt", 9))
 	if err != nil {
-		t.Skipf("input not in repo: %v", err)
+		t.Fatalf("Could not read input: %v", err)
 	}
 	inputStr := string(input)
 
@@ -252,7 +252,7 @@ func TestDay10(t *testing.T) {
 	d := day10.Solver{}
 	input, err := os.ReadFile(fmt.Sprintf("../../inputs/2017/%d/prod.txt", 10))
 	if err != nil {
-		t.Skipf("input not in repo: %v", err)
+		t.Fatalf("Could not read input: %v", err)
 	}
 	inputStr := string(input)
 
@@ -276,7 +276,7 @@ func TestDay11(t *testing.T) {
 	d := day11.Solver{}
 	input, err := os.ReadFile(fmt.Sprintf("../../inputs/2017/%d/prod.txt", 11))
 	if err != nil {
-		t.Skipf("input not in repo: %v", err)
+		t.Fatalf("Could not read input: %v", err)
 	}
 	inputStr := string(input)
 
@@ -300,7 +300,7 @@ func TestDay12(t *testing.T) {
 	d := day12.Solver{}
 	input, err := os.ReadFile(fmt.Sprintf("../../inputs/2017/%d/prod.txt", 12))
 	if err != nil {
-		t.Skipf("input not in repo: %v", err)
+		t.Fatalf("Could not read input: %v", err)
 	}
 	inputStr := string(input)
 
@@ -324,7 +324,7 @@ func TestDay13(t *testing.T) {
 	d := day13.Solver{}
 	input, err := os.ReadFile(fmt.Sprintf("../../inputs/2017/%d/prod.txt", 13))
 	if err != nil {
-		t.Skipf("input not in repo: %v", err)
+		t.Fatalf("Could not read input: %v", err)
 	}
 	inputStr := string(input)
 
@@ -348,7 +348,7 @@ func TestDay14(t *testing.T) {
 	d := day14.Solver{}
 	input, err := os.ReadFile(fmt.Sprintf("../../inputs/2017/%d/prod.txt", 14))
 	if err != nil {
-		t.Skipf("input not in repo: %v", err)
+		t.Fatalf("Could not read input: %v", err)
 	}
 	inputStr := string(input)
 
@@ -372,7 +372,7 @@ func TestDay15(t *testing.T) {
 	d := day15.Solver{}
 	input, err := os.ReadFile(fmt.Sprintf("../../inputs/2017/%d/prod.txt", 15))
 	if err != nil {
-		t.Skipf("input not in repo: %v", err)
+		t.Fatalf("Could not read input: %v", err)
 	}
 	inputStr := string(input)
 
@@ -396,7 +396,7 @@ func TestDay16(t *testing.T) {
 	d := day16.Solver{}
 	input, err := os.ReadFile(fmt.Sprintf("../../inputs/2017/%d/prod.txt", 16))
 	if err != nil {
-		t.Skipf("input not in repo: %v", err)
+		t.Fatalf("Could not read input: %v", err)
 	}
 	inputStr := string(input)
 
@@ -420,7 +420,7 @@ func TestDay17(t *testing.T) {
 	d := day17.Solver{}
 	input, err := os.ReadFile(fmt.Sprintf("../../inputs/2017/%d/prod.txt", 17))
 	if err != nil {
-		t.Skipf("input not in repo: %v", err)
+		t.Fatalf("Could not read input: %v", err)
 	}
 	inputStr := string(input)
 
@@ -444,7 +444,7 @@ func TestDay18(t *testing.T) {
 	d := day18.Solver{}
 	input, err := os.ReadFile(fmt.Sprintf("../../inputs/2017/%d/prod.txt", 18))
 	if err != nil {
-		t.Skipf("input not in repo: %v", err)
+		t.Fatalf("Could not read input: %v", err)
 	}
 	inputStr := string(input)
 
@@ -468,7 +468,7 @@ func TestDay19(t *testing.T) {
 	d := day19.Solver{}
 	input, err := os.ReadFile(fmt.Sprintf("../../inputs/2017/%d/prod.txt", 19))
 	if err != nil {
-		t.Skipf("input not in repo: %v", err)
+		t.Fatalf("Could not read input: %v", err)
 	}
 	inputStr := string(input)
 
@@ -492,7 +492,7 @@ func TestDay20(t *testing.T) {
 	d := day20.Solver{}
 	input, err := os.ReadFile(fmt.Sprintf("../../inputs/2017/%d/prod.txt", 20))
 	if err != nil {
-		t.Skipf("input not in repo: %v", err)
+		t.Fatalf("Could not read input: %v", err)
 	}
 	inputStr := string(input)
 
@@ -516,7 +516,7 @@ func TestDay21(t *testing.T) {
 	d := day21.Solver{}
 	input, err := os.ReadFile(fmt.Sprintf("../../inputs/2017/%d/prod.txt", 21))
 	if err != nil {
-		t.Skipf("input not in repo: %v", err)
+		t.Fatalf("Could not read input: %v", err)
 	}
 	inputStr := string(input)
 
@@ -540,7 +540,7 @@ func TestDay22(t *testing.T) {
 	d := day22.Solver{}
 	input, err := os.ReadFile(fmt.Sprintf("../../inputs/2017/%d/prod.txt", 22))
 	if err != nil {
-		t.Skipf("input not in repo: %v", err)
+		t.Fatalf("Could not read input: %v", err)
 	}
 	inputStr := string(input)
 
@@ -564,7 +564,7 @@ func TestDay23(t *testing.T) {
 	d := day23.Solver{}
 	input, err := os.ReadFile(fmt.Sprintf("../../inputs/2017/%d/prod.txt", 23))
 	if err != nil {
-		t.Skipf("input not in repo: %v", err)
+		t.Fatalf("Could not read input: %v", err)
 	}
 	inputStr := string(input)
 
@@ -588,7 +588,7 @@ func TestDay24(t *testing.T) {
 	d := day24.Solver{}
 	input, err := os.ReadFile(fmt.Sprintf("../../inputs/2017/%d/prod.txt", 24))
 	if err != nil {
-		t.Skipf("input not in repo: %v", err)
+		t.Fatalf("Could not read input: %v", err)
 	}
 	inputStr := string(input)
 
@@ -612,7 +612,7 @@ func TestDay25(t *testing.T) {
 	d := day25.Solver{}
 	input, err := os.ReadFile(fmt.Sprintf("../../inputs/2017/%d/prod.txt", 25))
 	if err != nil {
-		t.Skipf("input not in repo: %v", err)
+		t.Fatalf("Could not read input: %v", err)
 	}
 	inputStr := string(input)
 

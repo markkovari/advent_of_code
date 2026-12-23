@@ -14,7 +14,7 @@ func TestDay01(t *testing.T) {
 	d := Day01{}
 	input, err := os.ReadFile(findTestInput(1, "prod"))
 	if err != nil {
-		t.Skipf("input not in repo: %v", err)
+		t.Fatalf("Could not read input: %v", err)
 	}
 	inputStr := string(input)
 	
@@ -38,7 +38,7 @@ func TestDay02(t *testing.T) {
 	d := Day02{}
 	input, err := os.ReadFile(findTestInput(2, "prod"))
 	if err != nil {
-		t.Skipf("input not in repo: %v", err)
+		t.Fatalf("Could not read input: %v", err)
 	}
 	inputStr := string(input)
 	
@@ -62,7 +62,7 @@ func TestDay03(t *testing.T) {
 	d := Day03{}
 	input, err := os.ReadFile(findTestInput(3, "prod"))
 	if err != nil {
-		t.Skipf("input not in repo: %v", err)
+		t.Fatalf("Could not read input: %v", err)
 	}
 	inputStr := string(input)
 	
