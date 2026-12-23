@@ -52,7 +52,7 @@ The repository follows a strict language-based organization:
 
 - [Rust](https://www.rust-lang.org/) (stable/nightly)
 - [Go](https://go.dev/) (1.22+)
-- [Zig](https://ziglang.org/) (0.14.0+)
+- [Zig](https://ziglang.org/) (0.17.1)
 - [Just](https://github.com/casey/just) (Task runner)
 
 ### Running Tests

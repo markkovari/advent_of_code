@@ -1,8 +1,8 @@
 const std = @import("std");
 
-pub fn main() !void {
-    const allocator = std.heap.page_allocator;
-    const input = try std.fs.cwd().readFileAlloc(allocator, "../../inputs/2021/1/prod.txt", 1024 * 1024);
+pub fn main(init: std.process.Init) !void {
+    const allocator = init.gpa;
+    const input = try std.Io.Dir.cwd().readFileAlloc(init.io, "../../inputs/2021/1/prod.txt", allocator, .unlimited);
     defer allocator.free(input);
 
     const p1 = try part1(input);
@@ -27,12 +27,13 @@ fn part1(input: []const u8) !u32 {
 }
 
 fn part2(input: []const u8) !u32 {
-    var list = std.ArrayList(u32).init(std.heap.page_allocator);
-    defer list.deinit();
+    const allocator = std.heap.page_allocator;
+    var list: std.ArrayList(u32) = .empty;
+    defer list.deinit(allocator);
 
     var it = std.mem.tokenizeAny(u8, input, "\r\n");
     while (it.next()) |line| {
-        try list.append(try std.fmt.parseInt(u32, line, 10));
+        try list.append(allocator, try std.fmt.parseInt(u32, line, 10));
     }
 
     var count: u32 = 0;
@@ -44,7 +45,9 @@ fn part2(input: []const u8) !u32 {
 }
 
 test "day 1 prod" {
-    const input = @embedFile("../../../../inputs/2021/2021/1/prod.txt");
+    const allocator = std.testing.allocator;
+    const input = try std.Io.Dir.cwd().readFileAlloc(std.testing.io, "../../inputs/2021/1/prod.txt", allocator, .unlimited);
+    defer allocator.free(input);
     try std.testing.expectEqual(@as(u32, 1681), try part1(input));
     try std.testing.expectEqual(@as(u32, 1704), try part2(input));
 }
