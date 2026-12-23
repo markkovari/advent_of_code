@@ -7,12 +7,15 @@ import (
 )
 
 func findTestInput(day int, name string) string {
-	return fmt.Sprintf("../inputs/%d/%s.txt", day, name)
+	return fmt.Sprintf("../../inputs/2024/%d/%s.txt", day, name)
 }
 
 func TestDay01(t *testing.T) {
 	d := Day01{}
-	input, _ := os.ReadFile(findTestInput(1, "prod"))
+	input, err := os.ReadFile(findTestInput(1, "prod"))
+	if err != nil {
+		t.Skipf("input not in repo: %v", err)
+	}
 	inputStr := string(input)
 	
 	t.Run("Part1", func(t *testing.T) {
@@ -33,7 +36,10 @@ func TestDay01(t *testing.T) {
 
 func TestDay02(t *testing.T) {
 	d := Day02{}
-	input, _ := os.ReadFile(findTestInput(2, "prod"))
+	input, err := os.ReadFile(findTestInput(2, "prod"))
+	if err != nil {
+		t.Skipf("input not in repo: %v", err)
+	}
 	inputStr := string(input)
 	
 	t.Run("Part1", func(t *testing.T) {
@@ -54,7 +60,10 @@ func TestDay02(t *testing.T) {
 
 func TestDay03(t *testing.T) {
 	d := Day03{}
-	input, _ := os.ReadFile(findTestInput(3, "prod"))
+	input, err := os.ReadFile(findTestInput(3, "prod"))
+	if err != nil {
+		t.Skipf("input not in repo: %v", err)
+	}
 	inputStr := string(input)
 	
 	t.Run("Part1", func(t *testing.T) {
