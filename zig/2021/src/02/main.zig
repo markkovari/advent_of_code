@@ -59,3 +59,11 @@ test "day 2 example" {
     try std.testing.expectEqual(@as(u32, 150), try part1(input));
     try std.testing.expectEqual(@as(u32, 900), try part2(input));
 }
+
+test "day 2 prod" {
+    const allocator = std.testing.allocator;
+    const input = try std.Io.Dir.cwd().readFileAlloc(std.testing.io, "../../inputs/2021/2/prod.txt", allocator, .unlimited);
+    defer allocator.free(input);
+    try std.testing.expectEqual(@as(u32, 2150351), try part1(input));
+    try std.testing.expectEqual(@as(u32, 1842742223), try part2(input));
+}
