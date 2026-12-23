@@ -1,45 +1,11 @@
+use crate::color::Color;
 use anyhow::Result;
 use aoc_common::Solution;
 
-
 pub struct Day02;
 
-#[derive(Clone, Copy)]
-pub enum Waypoints {
-    Red,
-    Orange,
-    Yellow,
-    Green,
-    Blue,
-    Violet,
-}
-
-/// One full roygbv cycle, in track order.
-const CYCLE: [Waypoints; 6] = [
-    Waypoints::Red,
-    Waypoints::Orange,
-    Waypoints::Yellow,
-    Waypoints::Green,
-    Waypoints::Blue,
-    Waypoints::Violet,
-];
-const COLORS: usize = CYCLE.len();
-
-impl TryFrom<char> for Waypoints {
-    type Error = anyhow::Error;
-
-    fn try_from(value: char) -> Result<Self> {
-        match value {
-            'r' => Ok(Waypoints::Red),
-            'o' => Ok(Waypoints::Orange),
-            'y' => Ok(Waypoints::Yellow),
-            'g' => Ok(Waypoints::Green),
-            'b' => Ok(Waypoints::Blue),
-            'v' => Ok(Waypoints::Violet),
-            _ => anyhow::bail!("color cannot exist here: {value:?}"),
-        }
-    }
-}
+/// Waypoints sit on the track in roygbv order, one full cycle per lap.
+const COLORS: usize = Color::ALL.len();
 
 /// Steps forward from color `from` to the next waypoint of color `to`: 1..=COLORS,
 /// so going to the same color is a full lap.
@@ -56,10 +22,10 @@ impl Solution for Day02 {
     }
 
     fn part1(&self, input: &str) -> Result<String> {
-        let mut current = Waypoints::Red as usize;
+        let mut current = Color::Red as usize;
         let mut total = 0;
         for c in input.trim().chars() {
-            let next = Waypoints::try_from(c)? as usize;
+            let next = Color::try_from(c)? as usize;
             total += distance(current, next);
             current = next;
         }
@@ -69,10 +35,10 @@ impl Solution for Day02 {
     fn part2(&self, input: &str) -> Result<String> {
         let mut counts = [0usize; COLORS];
         for c in input.trim().chars() {
-            counts[Waypoints::try_from(c)? as usize] += 1;
+            counts[Color::try_from(c)? as usize] += 1;
         }
 
-        let mut current = Waypoints::Red as usize;
+        let mut current = Color::Red as usize;
         let mut total = 0;
         let instructions: usize = counts.iter().sum();
         for _ in 0..instructions {
